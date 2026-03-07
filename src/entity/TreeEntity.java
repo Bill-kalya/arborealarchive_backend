@@ -1,3 +1,11 @@
+package com.kalya.arborealarchive_backend.entity;
+
+import javax.persistence.*;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
 @Entity
 @Table(name = "trees")
 public class TreeEntity {
@@ -13,6 +21,7 @@ public class TreeEntity {
     private Integer growthTimeMaturity;
     private String description;
     private String imageUrl;
+    private Boolean isEdible;
     
     @ManyToMany
     @JoinTable(
@@ -30,6 +39,9 @@ public class TreeEntity {
     
     @OneToMany(mappedBy = "tree", cascade = CascadeType.ALL)
     private List<TreeFactEntity> facts = new ArrayList<>();
+    
+    @OneToOne(mappedBy = "tree", cascade = CascadeType.ALL)
+    private FoodDetailsEntity foodDetails;
     
     // Constructors, getters, setters
 }
